@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shahvaiz AI E-Commerce & Client Agent</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #090d16; color: #f8fafc; padding: 18px; margin: 0; display: flex; justify-content: center; }
+        .container { background: #131b2e; width: 100%; max-width: 540px; padding: 25px; border-radius: 14px; box-shadow: 0 8px 25px rgba(0,0,0,0.6); border-top: 4px solid #10b981; }
+        h2 { color: #10b981; text-align: center; margin: 0 0 5px 0; font-size: 1.4rem; }
+        .subtitle { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-bottom: 20px; font-weight: 600; }
+        label { display: block; font-size: 0.85rem; color: #cbd5e1; margin: 12px 0 5px 0; font-weight: 600; }
+        select, input, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #2d3748; background: #1e293b; color: #fff; font-size: 0.95rem; outline: none; }
+        select:focus, input:focus { border-color: #10b981; }
+        .btn-group { display: flex; gap: 10px; margin-top: 18px; }
+        button { flex: 1; padding: 13px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.95rem; cursor: pointer; transition: 0.2s; }
+        .btn-run { background: linear-gradient(90deg, #059669, #10b981); color: #fff; }
+        .btn-run:hover { opacity: 0.92; }
+        .btn-copy { background: #334155; color: #e2e8f0; max-width: 120px; }
+        .btn-copy:hover { background: #475569; }
+        #resultBox { margin-top: 20px; padding: 16px; background: #090d16; border-left: 4px solid #10b981; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; color: #e2e8f0; min-height: 140px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🤖 Shahvaiz AI E-Commerce Agent</h2>
+    <div class="subtitle">Created by Shahvaiz Abbas • All-in-One Business Automation</div>
+
+    <label>1. Select Platform:</label>
+    <select id="platform">
+        <option value="Amazon">🛒 Amazon Seller Central</option>
+        <option value="Shopify">🛍️ Shopify Store</option>
+        <option value="Own Website">🌐 Custom E-Commerce Website</option>
+        <option value="B2B Export">🚢 B2B Wholesale & Export</option>
+    </select>
+
+    <label>2. Select AI Agent Task:</label>
+    <select id="task">
+        <option value="setup">🏗️ Step 1: Account & Store Creation Guide</option>
+        <option value="listing">✍️ Step 2: AI Product Listing & SEO Copy</option>
+        <option value="clients">🎯 Step 3: Client & Buyer Finder Strategy</option>
+        <option value="automation">⚙️ Step 4: Sales & n8n Automation Blueprint</option>
+    </select>
+
+    <label>3. Enter Your Product Name / Niche:</label>
+    <input type="text" id="productInput" placeholder="e.g., Leather Jackets, Textile Labels, Organic Honey">
+
+    <label>4. Target Country / Audience (Optional):</label>
+    <input type="text" id="targetInput" placeholder="e.g., USA, UK, UAE, Local Buyers">
+
+    <div class="btn-group">
+        <button class="btn-run" onclick="runAgent()">⚡ Run AI Agent</button>
+        <button class="btn-copy" onclick="copyOutput()">📋 Copy</button>
+    </div>
+
+    <div id="resultBox">Select your platform, enter a product, and click "Run AI Agent"...</div>
+</div>
+
+<script>
+    function runAgent() {
+        const platform = document.getElementById('platform').value;
+        const task = document.getElementById('task').value;
+        const product = document.getElementById('productInput').value.trim();
+        const target = document.getElementById('targetInput').value.trim() || "Global / USA & UK";
+        const out = document.getElementById('resultBox');
+
+        if (!product) {
+            out.innerText = "⚠️ Please enter your Product Name or Niche first!";
+            return;
+        }
+
+        let response = "";
+
+        if (task === "setup") {
+            response = `🏗️ ${platform.toUpperCase()} ACCOUNT & STORE SETUP PLAN
+Product: ${product} | Market: ${target}
+--------------------------------------------------
+1. DOCUMENTS & REGISTRATION:
+   - Prepare valid ID/Passport, Business Email, Bank Account (Payoneer/Wise/Local), and Phone Number.
+   - Register on ${platform === 'Amazon' ? 'https://amazon.com' : platform === 'Shopify' ? 'shopify.com' : 'your custom domain (Vercel/Shopify/WordPress)'}.
+
+2. STORE & BRAND CONFIGURATION:
+   - Set store currency for ${target}.
+   - Configure shipping templates, return policy, and tax settings.
+
+3. LAUNCH CHECKLIST:
+   - Upload high-resolution product photos (white background + lifestyle).
+   - Enable 2-Step Verification and connect payment gateway.`;
+        } 
+        else if (task === "listing") {
+            response = `✍️ AI HIGH-CONVERTING LISTING (${platform.toUpperCase()})
+Product: ${product} | Target: ${target}
+--------------------------------------------------
+📌 SEO TITLE:
+Premium ${product} - High Durability, Eco-Friendly & Professional Grade for ${target} Buyers
+
+🔹 KEY BULLET POINTS:
+• SUPERIOR QUALITY: Crafted with top-grade materials for long-lasting daily performance.
+• DESIGNED FOR ${target.toUpperCase()}: Meets international quality and packaging standards.
+• READY TO USE: Hassle-free setup with reliable customer support.
+• SATISFACTION GUARANTEED: Fast dispatch and secure packaging.
+
+🏷️ BACKEND SEARCH KEYWORDS:
+buy ${product.toLowerCase()}, best ${product.toLowerCase()} ${target.toLowerCase()}, wholesale ${product.toLowerCase()}, top rated ${product.toLowerCase()}`;
+        } 
+        else if (task === "clients") {
+            response = `🎯 AI CLIENT & BUYER FINDER STRATEGY
+Product: ${product} | Target Market: ${target}
+--------------------------------------------------
+1. WHERE TO FIND BUYERS:
+   - LinkedIn Sales Navigator: Search "Purchasing Manager" or "Importer" in ${target}.
+   - B2B Directories: TradeKey, Kompass, Thomasnet, and Google Maps business leads.
+   - Social Funnels: Run targeted Meta/TikTok lead ads offering sample packs.
+
+2. READY-TO-SEND OUTREACH MESSAGE:
+"Hi [Name], we supply export-grade ${product} tailored for ${target} businesses with competitive wholesale pricing and fast shipping. Would you like me to send our catalog and price list?"`;
+        } 
+        else if (task === "automation") {
+            response = `⚙️ FULL SALES & n8n AI AGENT WORKFLOW
+Platform: ${platform} | Product: ${product}
+--------------------------------------------------
+[Node 1: Trigger] -> New Order / Lead Webhook from ${platform}
+[Node 2: AI Agent] -> OpenAI / Gemini Node qualifies buyer & drafts custom reply
+[Node 3: CRM Log] -> Google Sheets / Airtable updates inventory & client data
+[Node 4: Outreach] -> WhatsApp Business API / Email sends instant invoice & tracking
+[Node 5: Follow-up] -> 7-Day automated timer requests 5-star review & repeat order`;
+        }
+
+        out.innerText = response;
+    }
+
+    function copyOutput() {
+        const text = document.getElementById('resultBox').innerText;
+        navigator.clipboard.writeText(text);
+        alert("Result copied to clipboard!");
+    }
+</script>
+
+</body>
+</html>
